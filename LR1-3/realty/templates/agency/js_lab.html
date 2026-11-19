@@ -1,0 +1,271 @@
+{% extends "agency/base.html" %}
+{% load static %}
+
+{% block title %}JS-лаборатория{% endblock %}
+
+{% block content %}
+<header class="js-lab-intro">
+    <h2>JS-лаборатория</h2>
+    <p>Интерактивные примеры JavaScript.</p>
+    <nav class="lab-toc" aria-label="Содержание JS-лаборатории">
+        <ul>
+            <li><a href="#radio-builder">Конструктор радиокнопок</a></li>
+            <li><a href="#birthdate">Дата рождения и возраст</a></li>
+            <li><a href="#residents">Жители Витебской области</a></li>
+            <li><a href="#web-api">Геолокация, речь и буфер обмена</a></li>
+            <li><a href="#chart">Chart.js: ряд для ln((x+1)/(x-1))</a></li>
+            <li><a href="#exam-demos">Примеры из лекций: test.js</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="radio-builder" class="lab-card radio-builder-page">
+    <h2>4. Генератор радиокнопки</h2>
+    <p>Отметьте флажок, чтобы открыть конструктор. Элементы сохраняются после перезагрузки страницы.</p>
+
+    <label class="builder-toggle">
+        <input type="checkbox" id="builder-toggle" data-builder-toggle>
+        <span>Показать конструктор радиокнопки</span>
+    </label>
+
+    <div id="builder-panel" class="builder-panel" data-builder-panel hidden>
+        <div class="builder-toolbar">
+            <button type="button" data-builder-add>Добавить радиокнопку</button>
+            <button type="button" class="button-secondary" data-builder-delete-selected disabled>Удалить отмеченные</button>
+            <span class="builder-status" data-builder-status role="status"></span>
+        </div>
+
+        <div class="builder-layout">
+            <section class="builder-preview" aria-labelledby="radio-preview-title">
+                <h3 id="radio-preview-title">Живой предпросмотр групп</h3>
+                <form class="radio-preview-form" data-radio-preview
+                    onsubmit="event.preventDefault(); return false;"></form>
+            </section>
+
+            <section class="builder-items" aria-labelledby="radio-items-title">
+                <h3 id="radio-items-title">Настройка элементов</h3>
+                <div class="builder-cards" data-builder-cards></div>
+                <p class="builder-empty" data-builder-empty>Пока нет ни одной радиокнопки. Нажмите
+                    «Добавить радиокнопку».</p>
+            </section>
+        </div>
+
+        <section class="builder-code" aria-labelledby="radio-code-title">
+            <h3 id="radio-code-title">Сгенерированный HTML</h3>
+            <pre data-builder-code></pre>
+        </section>
+    </div>
+</section>
+
+<section id="birthdate" class="lab-card">
+    <h2>7. Дата рождения, возраст и день недели</h2>
+    <p>Введите дату рождения, чтобы увидеть возраст и день недели. Для несовершеннолетних
+        показывается предупреждение о разрешении родителей.</p>
+    <form class="inline-form" data-birthdate-form>
+        <label for="birth-date">Дата рождения</label>
+        <input id="birth-date" type="date" name="birth_date" required>
+        <button type="submit">Рассчитать</button>
+        <button type="button" class="button-secondary" data-birthdate-prompt>Запросить через prompt</button>
+    </form>
+    <output class="lab-output" data-birthdate-output aria-live="polite"></output>
+</section>
+
+<section id="residents" class="lab-card">
+    <h2>8. Жители Витебской области</h2>
+    <p>Найдите жителей разных городов с одинаковым адресом. Реализованы прототипное наследование
+        и классы.</p>
+
+    <article class="resident-demo" id="residents-prototype" data-resident-demo="prototype">
+        <h3>Прототипное наследование</h3>
+        <form class="resident-form" data-resident-form>
+            <p><label>Фамилия <input type="text" name="surname" placeholder="Иванов" required></label></p>
+            <p><label>Город <input type="text" name="city" placeholder="Витебск" required></label></p>
+            <p><label>Улица <input type="text" name="street" placeholder="ул. Ленина" required></label></p>
+            <p><label>Дом <input type="text" name="house" placeholder="10" required></label></p>
+            <p><label>Квартира <input type="text" name="apartment" placeholder="5" required></label></p>
+            <p><button type="submit">Добавить жителя</button></p>
+        </form>
+        <div class="table-wrapper">
+            <table class="resident-table">
+                <caption>Все жители (прототипы)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Фамилия</th>
+                        <th scope="col">Город</th>
+                        <th scope="col">Улица</th>
+                        <th scope="col">Дом</th>
+                        <th scope="col">Квартира</th>
+                    </tr>
+                </thead>
+                <tbody data-resident-list></tbody>
+            </table>
+        </div>
+        <p><button type="button" data-resident-find>Найти совпадения</button></p>
+        <div class="resident-result" data-resident-result aria-live="polite"></div>
+    </article>
+
+    <article class="resident-demo" id="residents-class" data-resident-demo="class">
+        <h3>Классы class / extends</h3>
+        <form class="resident-form" data-resident-form>
+            <p><label>Фамилия <input type="text" name="surname" placeholder="Петров" required></label></p>
+            <p><label>Город <input type="text" name="city" placeholder="Полоцк" required></label></p>
+            <p><label>Улица <input type="text" name="street" placeholder="ул. Ленина" required></label></p>
+            <p><label>Дом <input type="text" name="house" placeholder="10" required></label></p>
+            <p><label>Квартира <input type="text" name="apartment" placeholder="5" required></label></p>
+            <p><button type="submit">Добавить жителя</button></p>
+        </form>
+        <div class="table-wrapper">
+            <table class="resident-table">
+                <caption>Все жители (классы)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Фамилия</th>
+                        <th scope="col">Город</th>
+                        <th scope="col">Улица</th>
+                        <th scope="col">Дом</th>
+                        <th scope="col">Квартира</th>
+                    </tr>
+                </thead>
+                <tbody data-resident-list></tbody>
+            </table>
+        </div>
+        <p><button type="button" data-resident-find>Найти совпадения</button></p>
+        <div class="resident-result" data-resident-result aria-live="polite"></div>
+    </article>
+</section>
+
+<section id="web-api" class="lab-card">
+    <h2>9. Дополнительные Web API</h2>
+    <div class="api-grid">
+        <article>
+            <h3>Геолокация</h3>
+            <button type="button" data-geolocation>Определить местоположение</button>
+            <output class="lab-output" data-geolocation-output aria-live="polite"></output>
+        </article>
+        <article>
+            <h3>Синтез речи</h3>
+            <button type="button" data-speech
+                data-speech-audio="{% static 'agency/audio/greeting-ru.mp3' %}">Произнести приветствие</button>
+            <button type="button" class="button-secondary" data-speech-stop>Остановить</button>
+            <output class="lab-output" data-speech-output aria-live="polite"></output>
+        </article>
+        <article>
+            <h3>Буфер обмена</h3>
+            <button type="button" data-clipboard>Скопировать адрес</button>
+            <output class="lab-output" data-clipboard-output aria-live="polite"></output>
+        </article>
+    </div>
+</section>
+
+<section id="chart" class="lab-card">
+    <h2>10. Chart.js: ряд для ln((x+1)/(x-1))</h2>
+    <p>Ряд <code>ln((x+1)/(x-1)) = 2·Σ 1/((2n+1)·x<sup>2n+1</sup>)</code> при <code>|x| &gt; 1</code>
+        и его значения через <code>Math.log</code>.</p>
+    <div class="chart-toolbar">
+        <button type="button" data-chart-rebuild>Перестроить с анимацией</button>
+        <button type="button" class="button-secondary" data-chart-download>Скачать график в PNG</button>
+        <button type="button" class="button-secondary" data-chart-csv>Скачать таблицу в CSV</button>
+        <span class="chart-status" data-chart-status role="status"></span>
+    </div>
+    <div class="chart-box">
+        <canvas id="series-chart" aria-label="График ряда и функции ln((x+1)/(x-1))"></canvas>
+    </div>
+    <div class="table-wrapper">
+        <table class="series-table">
+            <caption>Значения ряда и функции</caption>
+            <thead>
+                <tr>
+                    <th scope="col">x</th>
+                    <th scope="col">F(x), частичная сумма</th>
+                    <th scope="col">n, членов ряда</th>
+                    <th scope="col">Math F(x)</th>
+                </tr>
+            </thead>
+            <tbody data-series-body></tbody>
+        </table>
+    </div>
+</section>
+
+<section id="exam-demos" class="lab-card exam-demos">
+    <h2>11. Примеры из лекций (test.js)</h2>
+    <p>Коллекция примеров из презентаций 7a–11c: типы и преобразования, BOM/DOM, инструкции,
+        массивы, объекты и классы, коллекции, асинхронность и Promise. Примеры не вставляются
+        как код — они сразу применяются к объектам и элементам страницы, а результат виден под
+        каждым примером. DOM-примеры работают с песочницей ниже; исходный код при необходимости
+        можно раскрыть для пояснения.</p>
+
+    <div class="exam-toolbar" role="group" aria-label="Запуск примеров из лекций">
+        <button type="button" data-demo-run="all">Все примеры</button>
+        <button type="button" data-demo-run="types">7. Типы и преобразования</button>
+        <button type="button" data-demo-run="dom">8. BOM и DOM</button>
+        <button type="button" data-demo-run="statements">9. Инструкции и исключения</button>
+        <button type="button" data-demo-run="arrays">10. Массивы</button>
+        <button type="button" data-demo-run="objects">11. Объекты и классы</button>
+        <button type="button" data-demo-run="collections">11c. Map, Set, буферы</button>
+        <button type="button" data-demo-run="async">11c. Асинхронность и Promise</button>
+        <button type="button" class="button-secondary" data-demo-clear>Очистить вывод</button>
+        <span class="exam-status" data-demo-status role="status" aria-live="polite"></span>
+    </div>
+
+    <div class="exam-sandbox" data-demo-sandbox>
+        <h3>Песочница DOM</h3>
+        <div class="exam-sandbox-grid">
+            <table id="exam-age-table" class="exam-age-table">
+                <caption>Возрастные группы</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Группа</th>
+                        <th scope="col">Открыто</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Дети</td>
+                        <td><input type="radio" name="exam-age" value="child" class="open"></td>
+                    </tr>
+                    <tr>
+                        <td>Взрослые</td>
+                        <td><input type="radio" name="exam-age" value="adult" class="open"></td>
+                    </tr>
+                    <tr>
+                        <td>Пенсионеры</td>
+                        <td><input type="radio" name="exam-age" value="senior"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <ul id="exam-list" class="exam-list">
+                <li>Первый пункт</li>
+                <li>Второй пункт</li>
+                <li>Третий пункт</li>
+            </ul>
+
+            <div id="exam-attr" class="exam-box" data-about="DOM-атрибуты"
+                data-user-location="Витебск">
+                Атрибуты и dataset
+            </div>
+
+            <div id="exam-style" class="exam-box">Стили через JavaScript</div>
+
+            <div id="exam-text" class="exam-box">Текст <b>жирный</b></div>
+
+            <p class="exam-link-row">
+                <a id="exam-link" href="{% url 'realty:contacts-table' %}">Контакты агентства</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="exam-output" data-demo-output aria-live="polite"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'agency/vendor/chart.umd.min.js' %}" defer></script>
+<script src="{% static 'agency/vendor/chartjs-plugin-annotation.min.js' %}" defer></script>
+<script src="{% static 'agency/js/radio-builder.js' %}" defer></script>
+<script src="{% static 'agency/js/birthdate.js' %}" defer></script>
+<script src="{% static 'agency/js/residents.js' %}" defer></script>
+<script src="{% static 'agency/js/api-demo.js' %}" defer></script>
+<script src="{% static 'agency/js/chart-series.js' %}" defer></script>
+<script src="{% static 'agency/js/test.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" role="img" aria-label="Загородный дом с терракотовой крышей">
+  <defs>
+    <linearGradient id="wall1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff5df"/>
+      <stop offset="1" stop-color="#efd3a8"/>
+    </linearGradient>
+    <linearGradient id="roof1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c65b3c"/>
+      <stop offset="1" stop-color="#8d2f2a"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="130" cy="206" rx="112" ry="12" fill="#0f3d4d" opacity=".16"/>
+  <rect x="56" y="92" width="148" height="106" rx="4" fill="url(#wall1)" stroke="#8d5c3d" stroke-width="4"/>
+  <path d="M38 98 130 28l92 70z" fill="url(#roof1)" stroke="#6d2622" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="112" y="142" width="38" height="56" rx="3" fill="#7a4a2f" stroke="#4f2d1b" stroke-width="3"/>
+  <circle cx="143" cy="171" r="3" fill="#ffd37a"/>
+  <g fill="#bfe8f4" stroke="#4c6f79" stroke-width="3">
+    <rect x="76" y="118" width="26" height="26" rx="2"/>
+    <rect x="158" y="118" width="26" height="26" rx="2"/>
+    <rect x="76" y="164" width="26" height="26" rx="2"/>
+    <rect x="158" y="164" width="26" height="26" rx="2"/>
+  </g>
+  <path d="M84 206v-22c0-9 7-16 16-16s16 7 16 16v22" fill="#6f9a55"/>
+  <rect x="190" y="58" width="10" height="38" fill="#8d5c3d"/>
+  <circle cx="195" cy="52" r="13" fill="#6f9a55"/>
+</svg>

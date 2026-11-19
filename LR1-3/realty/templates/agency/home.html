@@ -1,0 +1,178 @@
+{% extends "agency/base.html" %}
+{% load static %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<section class="home-ani">
+    <h2>Главная</h2>
+    <figure>
+        <img src="{% static 'agency/img/logo.jpg' %}" alt="Логотип компании" width="180">
+        <figcaption>Логотип агентства на главной странице</figcaption>
+    </figure>
+    <div class="ani-animation" aria-hidden="true">
+        <span class="cloud cloud-left"></span>
+        <span class="cloud cloud-right"></span>
+        <span class="tree tree-left"></span>
+        <span class="tree tree-right"></span>
+        <span class="house">
+            <span class="window window-one"></span>
+            <span class="window window-two"></span>
+            <span class="window window-three"></span>
+            <span class="window window-four"></span>
+            <span class="door"></span>
+        </span>
+        <span class="ani-slogan">Найдём дом для вашей семьи</span>
+    </div>
+</section>
+
+<section>
+    <h2>Реклама компании</h2>
+    <article class="slider-article">
+        <h3>Баннеры</h3>
+        <div class="banner-slider" id="banner-slider" data-delay="5" aria-label="Слайдер рекламных баннеров">
+            <div class="banner-slider__viewport">
+                <ul class="banner-slider__track" data-slider-track>
+                    <li class="banner-slider__slide">
+                        <a href="{% url 'realty:property-list' %}">
+                            <img src="{% static 'agency/img/banner-1.svg' %}" alt="Каталог проверенных объектов недвижимости" width="640">
+                        </a>
+                        <p class="banner-slider__caption">Каталог проверенных объектов недвижимости</p>
+                    </li>
+                    <li class="banner-slider__slide">
+                        <a href="{% url 'realty:promocodes' %}">
+                            <img src="{% static 'agency/img/banner-2.svg' %}" alt="Промокоды на сопровождение сделки" width="640">
+                        </a>
+                        <p class="banner-slider__caption">Промокоды на сопровождение сделки</p>
+                    </li>
+                    <li class="banner-slider__slide">
+                        <a href="{% url 'realty:contacts' %}">
+                            <img src="{% static 'agency/img/banner-3.svg' %}" alt="Команда агентства на связи" width="640">
+                        </a>
+                        <p class="banner-slider__caption">Команда агентства на связи</p>
+                    </li>
+                </ul>
+            </div>
+            <button type="button" class="banner-slider__nav banner-slider__nav--prev" data-slider-prev
+                aria-label="Предыдущий слайд">‹</button>
+            <button type="button" class="banner-slider__nav banner-slider__nav--next" data-slider-next
+                aria-label="Следующий слайд">›</button>
+            <div class="banner-slider__footer">
+                <div class="banner-slider__pagination" data-slider-pagination aria-label="Навигация по слайдам"></div>
+                <p class="banner-slider__counter" data-slider-counter>1/3</p>
+            </div>
+        </div>
+
+        {% if user.is_staff %}
+        <form class="slider-admin" id="slider-admin-form">
+            <fieldset>
+                <legend>Настройка слайдера (администратор)</legend>
+                <label for="slider-delay">Интервал показа слайда, сек.</label>
+                <input type="number" id="slider-delay" name="delay" min="1" max="60" step="1" value="5" required>
+                <button type="submit">Применить</button>
+                <output id="slider-delay-status" for="slider-delay">Текущий интервал: 5 с</output>
+            </fieldset>
+        </form>
+        {% endif %}
+    </article>
+    <article>
+        <h3>Краткий рекламный текст</h3>
+        <p><mark>realty</mark> помогает выбрать объект, проверить документы и выйти на сделку в удобные сроки.</p>
+        <blockquote>
+            <p>Надёжное агентство — это не обещания, а понятные шаги и прозрачные условия.</p>
+            <cite>Внутренний стандарт realty</cite>
+        </blockquote>
+        <p><q lang="en">Location, location, location.</q> — главное правило рынка недвижимости.</p>
+    </article>
+</section>
+
+<section id="catalog">
+    <h2>Каталог услуг и объектов</h2>
+    <p>Доступны услуги <strong>продажи</strong>, <strong>аренды</strong>, консультаций и подбора недвижимости.</p>
+    <ul>
+        <li>Подбор квартиры</li>
+        <li>Подбор дома</li>
+        <li>Коммерческая недвижимость</li>
+        <li>Юридическое сопровождение сделки</li>
+    </ul>
+    <section>
+        <h3>Подборка объектов</h3>
+        {% for property in featured_properties %}
+        <article itemscope itemtype="https://schema.org/Product">
+            <h4 itemprop="name"><a href="{% url 'realty:property-detail' property.slug %}">{{ property.title }}</a></h4>
+            <p>{{ property.city }}, {{ property.address }}</p>
+            <p>{{ property.get_deal_kind_display }} | {{ property.property_type.name }}</p>
+            <p><strong itemprop="offers">{{ property.price }} BYN</strong></p>
+        </article>
+        {% empty %}
+        <p>Объекты пока не добавлены.</p>
+        {% endfor %}
+    </section>
+</section>
+
+<section id="latest">
+    <h2>Последняя опубликованная статья</h2>
+    {% if latest_article %}
+    <article>
+        <h3>{{ latest_article.title }}</h3>
+        <p>{{ latest_article.summary }}</p>
+        <p><time datetime="{{ latest_article.published_at|date:'c' }}">{{ latest_article.published_at|date:"d/m/Y H:i"
+                }}</time></p>
+        <p><a href="{% url 'realty:news-detail' latest_article.pk %}">Читать далее</a></p>
+    </article>
+    {% else %}
+    <p>Новости пока не опубликованы.</p>
+    {% endif %}
+</section>
+
+<section id="partners">
+    <h2>Компании-партнёры</h2>
+    {% if partners %}
+    <ul>
+        {% for partner in partners %}
+        <li>
+            <article>
+                <h3><a href="{{ partner.website_url }}" rel="external noopener noreferrer">{{ partner.name }}</a></h3>
+                <figure>
+                    <img src="{% static partner.logo_path %}" alt="Логотип {{ partner.name }}" width="140">
+                </figure>
+                <p>{{ partner.description }}</p>
+            </article>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>Партнёры будут добавлены позже.</p>
+    {% endif %}
+</section>
+
+<section>
+    <h2>Показатели</h2>
+    <ul>
+        <li><strong>{{ total_properties }}</strong> объектов в базе</li>
+        <li><strong>{{ total_deals }}</strong> сделок в системе</li>
+        <li><strong>{{ employee_count }}</strong> сотрудников</li>
+    </ul>
+</section>
+{% endblock %}
+
+{% block page_decor %}
+<div class="page-scene" data-scroll-story aria-hidden="true">
+    <span class="page-scene__sun"></span>
+    <span class="page-scene__cloud page-scene__cloud--one"></span>
+    <span class="page-scene__cloud page-scene__cloud--two"></span>
+    <img class="page-scene__house page-scene__house--left"
+        src="{% static 'agency/img/houses/house-1.svg' %}" alt="">
+    <img class="page-scene__house page-scene__house--right"
+        src="{% static 'agency/img/houses/house-3.svg' %}" alt="">
+    <img class="page-scene__house page-scene__house--small"
+        src="{% static 'agency/img/houses/house-2.svg' %}" alt="">
+    <img class="page-scene__magnifier" src="{% static 'agency/img/houses/magnifier.svg' %}" alt=""
+        data-story-magnifier>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'agency/js/slider.js' %}" defer></script>
+<script src="{% static 'agency/js/scroll-animation.js' %}" defer></script>
+{% endblock %}

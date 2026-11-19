@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" role="img" aria-labelledby="b2title">
+  <title id="b2title">Промокоды на сопровождение сделки</title>
+  <defs>
+    <linearGradient id="b2bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4df"/>
+      <stop offset="1" stop-color="#f5d6a8"/>
+    </linearGradient>
+    <linearGradient id="b2ticket" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d8892f"/>
+      <stop offset="1" stop-color="#b9621f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="380" fill="url(#b2bg)"/>
+  <circle cx="1080" cy="80" r="120" fill="#fff" opacity=".28"/>
+  <circle cx="1020" cy="300" r="150" fill="#fff" opacity=".2"/>
+  <g transform="rotate(-8 980 205)">
+    <rect x="820" y="120" width="320" height="170" rx="18" fill="url(#b2ticket)"/>
+    <circle cx="820" cy="205" r="28" fill="#fff4df"/>
+    <circle cx="1140" cy="205" r="28" fill="#fff4df"/>
+    <text x="980" y="195" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700" fill="#fff">−10%</text>
+    <text x="980" y="235" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#fff2df">на сопровождение сделки</text>
+    <path d="M860 125v160" stroke="#fff2df" stroke-width="3" stroke-dasharray="7 9" opacity=".7"/>
+  </g>
+  <text x="70" y="120" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="4" fill="#a4521a">REALTY · ВЫГОДНО</text>
+  <text x="70" y="190" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" fill="#5f3214">Промокоды на сделку</text>
+  <text x="70" y="242" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#7b4b25">скидки на юридическое сопровождение и услуги</text>
+  <rect x="70" y="280" width="260" height="46" rx="23" fill="#a4521a"/>
+  <text x="200" y="310" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff">Получить промокод →</text>
+  <g fill="#c98a3f" opacity=".8">
+    <circle cx="560" cy="300" r="8"/>
+    <circle cx="610" cy="330" r="5"/>
+    <circle cx="650" cy="290" r="6"/>
+    <circle cx="700" cy="330" r="4"/>
+  </g>
+</svg>

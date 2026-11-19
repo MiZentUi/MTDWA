@@ -1,0 +1,128 @@
+{% extends "agency/base.html" %}
+{% load static %}
+
+{% block title %}Таблица контактов{% endblock %}
+
+{% block content %}
+<section class="contact-table-page" data-contact-table data-api-url="{% url 'realty:api-contacts' %}">
+    <h2>Контакты сотрудников</h2>
+    <p>Сортировка, фильтрация, пагинация и добавление сотрудников.</p>
+
+    <div class="table-preloader" data-table-preloader hidden aria-live="polite">
+        <span></span><span></span><span></span>
+        <span class="table-preloader__text">Загружаем контакты…</span>
+    </div>
+
+    <div class="table-toolbar">
+        <form class="table-filter" data-filter-form>
+            <label for="contact-filter">Фильтр по таблице</label>
+            <input id="contact-filter" type="search" data-filter-input placeholder="Введите текст" autocomplete="off">
+            <button type="submit">Найти</button>
+            <button type="button" class="button-secondary" data-filter-reset>Сбросить</button>
+        </form>
+        <div class="table-actions">
+            <button type="button" data-add-toggle aria-expanded="false" aria-controls="contact-add-form">
+                Добавить
+            </button>
+            <button type="button" class="button-secondary" data-award>Премировать</button>
+        </div>
+    </div>
+
+    <p class="table-status" data-table-status role="status"></p>
+
+    <div class="table-wrapper">
+        <table class="contacts-table">
+            <caption>Сотрудники агентства недвижимости</caption>
+            <thead>
+                <tr>
+                    <th scope="col" class="col-check">
+                        <input type="checkbox" data-select-all aria-label="Выбрать всех на странице">
+                    </th>
+                    <th scope="col" data-sort="full_name">
+                        <button type="button" class="sort-button" data-sort-button="full_name">
+                            ФИО <span class="sort-indicator" data-sort-indicator="full_name" aria-hidden="true"></span>
+                        </button>
+                    </th>
+                    <th scope="col">Фото</th>
+                    <th scope="col" data-sort="description">
+                        <button type="button" class="sort-button" data-sort-button="description">
+                            Описание работ <span class="sort-indicator" data-sort-indicator="description"
+                                aria-hidden="true"></span>
+                        </button>
+                    </th>
+                    <th scope="col" data-sort="phone">
+                        <button type="button" class="sort-button" data-sort-button="phone">
+                            Телефон <span class="sort-indicator" data-sort-indicator="phone" aria-hidden="true"></span>
+                        </button>
+                    </th>
+                    <th scope="col" data-sort="email">
+                        <button type="button" class="sort-button" data-sort-button="email">
+                            Почта <span class="sort-indicator" data-sort-indicator="email" aria-hidden="true"></span>
+                        </button>
+                    </th>
+                </tr>
+            </thead>
+            <tbody data-contacts-body></tbody>
+        </table>
+    </div>
+
+    <p class="table-empty" data-table-empty hidden>По вашему запросу ничего не найдено.</p>
+    <nav class="table-pagination" data-pagination aria-label="Постраничная навигация по контактам"></nav>
+    <p class="table-range" data-table-range></p>
+
+    <aside class="contact-details" data-contact-details hidden aria-live="polite">
+        <h3>Выбранный сотрудник</h3>
+        <div data-details-content></div>
+    </aside>
+
+    <aside class="award-output" data-award-output hidden aria-live="polite"></aside>
+
+    <section class="contact-add" data-contact-add hidden>
+        <h3>Добавить сотрудника</h3>
+        <form id="contact-add-form" data-contact-form novalidate>
+            {% csrf_token %}
+            <p>
+                <label for="contact-full-name">ФИО</label>
+                <input id="contact-full-name" type="text" name="full_name" placeholder="Иванов Иван Иванович"
+                    maxlength="150" required>
+                <span class="field-error" data-error-for="full_name"></span>
+            </p>
+            <p>
+                <label for="contact-photo">URL фотографии</label>
+                <input id="contact-photo" type="url" name="photo_url" placeholder="http://site.ru/photo.html" required
+                    pattern="https?://.+\.(php|html)">
+                <span class="field-hint">URL должен начинаться с http:// или https:// и заканчиваться на .php или
+                    .html.</span>
+                <span class="field-error" data-error-for="photo_url"></span>
+            </p>
+            <p>
+                <label for="contact-description">Описание выполняемых работ</label>
+                <textarea id="contact-description" name="description" rows="3"
+                    placeholder="Риэлтор: подбор объектов и сопровождение сделки" required></textarea>
+                <span class="field-error" data-error-for="description"></span>
+            </p>
+            <p>
+                <label for="contact-phone">Телефон</label>
+                <input id="contact-phone" type="tel" name="phone" placeholder="+375 (29) 111-22-33" required>
+                <span class="field-hint">Допустимы форматы: 80291112233, 8 (029) 1112233, +375 (29) 111-22-33,
+                    +375 (29) 111 22 33.</span>
+                <span class="field-error" data-error-for="phone"></span>
+            </p>
+            <p>
+                <label for="contact-email">Почта</label>
+                <input id="contact-email" type="email" name="email" placeholder="employee@realty.example" required>
+                <span class="field-error" data-error-for="email"></span>
+            </p>
+            <p class="validation-message" data-validation-message role="status"></p>
+            <p class="form-actions">
+                <button type="submit" data-submit disabled>Добавить в таблицу</button>
+                <button type="reset" class="button-secondary">Очистить</button>
+            </p>
+        </form>
+    </section>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'agency/js/contacts-table.js' %}" defer></script>
+{% endblock %}

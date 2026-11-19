@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" role="img" aria-label="Двухэтажный городской дом">
+  <defs>
+    <linearGradient id="wall2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8f6f6"/>
+      <stop offset="1" stop-color="#b9d8dc"/>
+    </linearGradient>
+    <linearGradient id="roof2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#176b87"/>
+      <stop offset="1" stop-color="#0f3d4d"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="130" cy="207" rx="108" ry="11" fill="#0f3d4d" opacity=".16"/>
+  <rect x="48" y="50" width="164" height="150" rx="4" fill="url(#wall2)" stroke="#5b8c93" stroke-width="4"/>
+  <path d="M32 58 130 18l98 40z" fill="url(#roof2)" stroke="#0a2c37" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="112" y="154" width="36" height="46" rx="3" fill="#176b87" stroke="#0f3d4d" stroke-width="3"/>
+  <circle cx="141" cy="178" r="3" fill="#ffd37a"/>
+  <g fill="#fff2b8" stroke="#4c6f79" stroke-width="3">
+    <rect x="68" y="76" width="30" height="28" rx="2"/>
+    <rect x="116" y="76" width="30" height="28" rx="2"/>
+    <rect x="164" y="76" width="30" height="28" rx="2"/>
+    <rect x="68" y="124" width="30" height="28" rx="2"/>
+    <rect x="164" y="124" width="30" height="28" rx="2"/>
+  </g>
+  <rect x="52" y="194" width="156" height="8" rx="4" fill="#5b8c93"/>
+  <circle cx="70" cy="188" r="10" fill="#d8892f"/>
+  <circle cx="190" cy="188" r="10" fill="#d8892f"/>
+</svg>

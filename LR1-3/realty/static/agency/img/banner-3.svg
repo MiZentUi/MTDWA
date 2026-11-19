@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" role="img" aria-labelledby="b3title">
+  <title id="b3title">Команда агентства на связи</title>
+  <defs>
+    <linearGradient id="b3bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6f4ef"/>
+      <stop offset="1" stop-color="#b9ded7"/>
+    </linearGradient>
+    <linearGradient id="b3roof" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b8563f"/>
+      <stop offset="1" stop-color="#8d2f2a"/>
+    </linearGradient>
+    <linearGradient id="b3wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff5df"/>
+      <stop offset="1" stop-color="#efd3a8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="380" fill="url(#b3bg)"/>
+  <circle cx="1132" cy="74" r="36" fill="#fff2b8" opacity=".9"/>
+  <g opacity=".7" fill="#fff">
+    <ellipse cx="548" cy="112" rx="54" ry="17"/>
+    <ellipse cx="590" cy="102" rx="34" ry="15"/>
+    <ellipse cx="516" cy="104" rx="26" ry="13"/>
+  </g>
+  <g opacity=".5" fill="#fff">
+    <ellipse cx="790" cy="150" rx="38" ry="12"/>
+    <ellipse cx="820" cy="143" rx="24" ry="10"/>
+  </g>
+  <path d="M0 330c190-46 330-38 520-14s360 34 680-18v82H0z" fill="#cfe4bb"/>
+
+  <g>
+    <ellipse cx="1045" cy="337" rx="142" ry="12" fill="#0f3d4d" opacity=".1"/>
+    <rect x="940" y="196" width="210" height="136" rx="7" fill="url(#b3wall)" stroke="#8d5c3d" stroke-width="4"/>
+    <path d="M920 200 1045 116l125 84z" fill="url(#b3roof)" stroke="#6d2622" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="1048" y="262" width="44" height="70" rx="4" fill="#7a4a2f" stroke="#4f2d1b" stroke-width="3"/>
+    <g fill="#ffe17a" stroke="#6b4a36" stroke-width="3">
+      <rect x="968" y="236" width="34" height="32" rx="2"/>
+      <rect x="1090" y="236" width="30" height="32" rx="2"/>
+    </g>
+  </g>
+
+  <g>
+    <ellipse cx="707" cy="331" rx="52" ry="10" fill="#0f3d4d" opacity=".12"/>
+    <circle cx="707" cy="240" r="42" fill="#176b87"/>
+    <circle cx="707" cy="228" r="19" fill="#d8f3f9"/>
+    <path d="M665 318c4-31 20-47 42-47s38 16 42 47z" fill="#d8f3f9" stroke="#e6f4ef" stroke-width="4"/>
+  </g>
+
+  <g>
+    <ellipse cx="803" cy="333" rx="56" ry="11" fill="#0f3d4d" opacity=".14"/>
+    <circle cx="803" cy="246" r="46" fill="#d8892f"/>
+    <circle cx="803" cy="233" r="21" fill="#fff4df"/>
+    <path d="M756 332c4-34 21-51 47-51s43 17 47 51z" fill="#fff4df" stroke="#e6f4ef" stroke-width="4"/>
+  </g>
+
+  <g>
+    <ellipse cx="899" cy="331" rx="52" ry="10" fill="#0f3d4d" opacity=".12"/>
+    <circle cx="899" cy="244" r="42" fill="#3f7d63"/>
+    <circle cx="899" cy="232" r="19" fill="#e2f5e9"/>
+    <path d="M857 322c4-31 20-47 42-47s38 16 42 47z" fill="#e2f5e9" stroke="#e6f4ef" stroke-width="4"/>
+  </g>
+
+  <g transform="translate(668 52)">
+    <rect x="0" y="0" width="270" height="46" rx="23" fill="#ffffff" opacity=".94"/>
+    <circle cx="28" cy="23" r="13" fill="#176b87"/>
+    <path d="m23 24 6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="52" y="30" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#0f3d4d">На связи 7 дней в неделю</text>
+  </g>
+
+  <text x="70" y="120" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="4" fill="#176b87">REALTY · КОМАНДА</text>
+  <text x="70" y="190" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" fill="#0f3d4d">Команда на связи</text>
+  <text x="70" y="242" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#2f5d68">подберём объект и ответим на вопросы</text>
+  <rect x="70" y="280" width="250" height="46" rx="23" fill="#176b87"/>
+  <text x="195" y="310" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff">Связаться с нами →</text>
+</svg>
