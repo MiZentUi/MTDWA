@@ -1,0 +1,36 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 80
+      MONGODB_URI: mongodb://mongo:27017/realty_lr4
+      SEED_ON_START: "true"
+      CLIENT_URL: http://localhost:80
+      PUBLIC_URL: http://localhost:80
+      GOOGLE_CALLBACK_URL: http://localhost:80/api/auth/google/callback
+    ports:
+      - "80:80"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    volumes:
+      - uploads:/app/uploads
+
+volumes:
+  mongo-data:
+  uploads:
